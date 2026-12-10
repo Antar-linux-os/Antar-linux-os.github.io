@@ -97,6 +97,11 @@ def md_to_html(text):
             out.append('</ul>'); in_ul = False; i += 1; continue
         if not ln.strip():
             i += 1; continue
+        mc = re.match(r'^\s*<li>\s*\[([ xX])\]\s*(.*?)(?:</li>)?\s*$', ln)
+        if mc:
+            done = mc.group(1).lower() == 'x'
+            out.append('<li><span class="chk%s">%s</span> %s</li>' % (' on' if done else '', '✓' if done else '', inline(mc.group(2))))
+            i += 1; continue
         if ln.lstrip().startswith('<'):
             out.append(ln); i += 1; continue
         buf = [ln.strip()]
