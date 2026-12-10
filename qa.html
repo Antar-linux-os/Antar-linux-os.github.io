@@ -65,26 +65,14 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 </header>
 <main class="wrap">
 <h1>QA checklist</h1>
-<p>What a release must pass before it is published. Every item is checked in the build</p>
-<p>that produced the ISO being published, not in an earlier one. If a step did not run</p>
-<p>in that build, the release is not published.</p>
+<p>What a release must pass before it is published. Every item is checked in the build that produced the ISO being published, not in an earlier one. If a step did not run in that build, the release is not published.</p>
 <h2>1. Build</h2>
 <ul>
-<li><span class="chk"></span> The image is built inside Alpine Linux 3.25 from the committed kit, on a</li>
-<p>dispatch of <code>.github/workflows/build.yml</code> with <code>edition=light</code>, <code>preflight=false</code>,</p>
-<p><code>boots=all</code>, <code>publish=draft</code>, the tag and the version. A dispatch that stops on</p>
-<p>"نسخة غير معروفة" never reached the build: the guard reads its variables from the</p>
-<p>step's own <code>env</code> block, and that is what broke on 2026-12-10.</p>
+<li><span class="chk"></span> The image is built inside Alpine Linux 3.25 from the committed kit, on a dispatch of <code>.github/workflows/build.yml</code> with <code>edition=light</code>, <code>preflight=false</code>, <code>boots=all</code>, <code>publish=draft</code>, the tag and the version. A dispatch that stops on "نسخة غير معروفة" never reached the build: the guard reads its variables from the step's own <code>env</code> block, and that is what broke on 2026-12-10.</li>
 <li><span class="chk"></span> The SquashFS and initramfs check passes before QEMU starts.</li>
 <li><span class="chk"></span> The ISO is one file, under 2 GiB (2,147,483,648 bytes). It is never split.</li>
-<li><span class="chk"></span> Both <code>usr/bin/doas</code> and <code>usr/bin/sudo</code> are setuid inside the produced image</li>
-<p>(<code>ls -l</code> shows <code>rws</code>). The install entry runs doas, and sudo is what the store</p>
-<p>and the terminal use; neither works without that bit, so the entry and the store</p>
-<p>do nothing at all. The same chown late in the build clears both bits; the build</p>
-<p>and the workflow both fail now if either is missing.</p>
-<li><span class="chk"></span> <code>boot/syslinux/menu.c32</code> is in the ISO and <code>syslinux.cfg</code> starts with</li>
-<p><code>UI menu.c32</code>. Without them syslinux draws no menu, and the safe-graphics</p>
-<p>entry cannot be chosen on a BIOS machine.</p>
+<li><span class="chk"></span> Both <code>usr/bin/doas</code> and <code>usr/bin/sudo</code> are setuid inside the produced image (<code>ls -l</code> shows <code>rws</code>). The install entry runs doas, and sudo is what the store and the terminal use; neither works without that bit, so the entry and the store do nothing at all. The same chown late in the build clears both bits; the build and the workflow both fail now if either is missing.</li>
+<li><span class="chk"></span> <code>boot/syslinux/menu.c32</code> is in the ISO and <code>syslinux.cfg</code> starts with <code>UI menu.c32</code>. Without them syslinux draws no menu, and the safe-graphics entry cannot be chosen on a BIOS machine.</li>
 </ul>
 <h2>2. Boot</h2>
 <ul>
@@ -97,17 +85,14 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 <ul>
 <li><span class="chk"></span> The installer runs to the end on a virtual disk with no network.</li>
 <li><span class="chk"></span> The installed system boots to its own desktop.</li>
-<li><span class="chk"></span> <code>install-proof.txt</code> reports PASS for every line it contains, and the lines are:</li>
-<p><code>install_run</code>, <code>installed_boot</code>, <code>installed_x_healthy</code>, <code>installed_network</code>,</p>
-<p><code>marker_gate</code>, <code>plain_boot_login_prompt</code>, <code>store_works</code>, <code>start_menu_opens</code>.</p>
+<li><span class="chk"></span> <code>install-proof.txt</code> reports PASS for every line it contains, and the lines are: <code>install_run</code>, <code>installed_boot</code>, <code>installed_x_healthy</code>, <code>installed_network</code>, <code>marker_gate</code>, <code>plain_boot_login_prompt</code>, <code>store_works</code>, <code>start_menu_opens</code>.</li>
 <li><span class="chk"></span> Logging in at the login screen starts the session.</li>
 </ul>
 <h2>4. Store</h2>
 <ul>
 <li><span class="chk"></span> Searching from the store's window returns rows.</li>
 <li><span class="chk"></span> The list shows its rows, not an empty grid.</li>
-<li><span class="chk"></span> Installing from the list asks for the password, installs, and shows a result</li>
-<p>window with text.</p>
+<li><span class="chk"></span> Installing from the list asks for the password, installs, and shows a result window with text.</li>
 <li><span class="chk"></span> The package is present afterwards and reports its version.</li>
 </ul>
 <h2>5. Evidence</h2>
@@ -127,12 +112,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 <li><span class="chk"></span> The test-results line is the real one from this build.</li>
 <li><span class="chk"></span> The 64-bit edition carries the <code>latest</code> label; the 32-bit one does not.</li>
 <li><span class="chk"></span> The release is published from its draft only after every line above is true.</li>
-<li><span class="chk"></span> The files were published the way that is measured to work: creating a release</li>
-<p>from inside a workflow returns <code>403 Resource not accessible by integration</code> even</p>
-<p>with <code>contents: write</code>, so the release is created with the owner's own key and</p>
-<p>its files are uploaded by <code>.github/workflows/publish-assets.yml</code> from the build's</p>
-<p>own artifact. Uploading to an existing release from a runner is proven; creating</p>
-<p>one is not.</p>
+<li><span class="chk"></span> The files were published the way that is measured to work: creating a release from inside a workflow returns <code>403 Resource not accessible by integration</code> even with <code>contents: write</code>, so the release is created with the owner's own key and its files are uploaded by <code>.github/workflows/publish-assets.yml</code> from the build's own artifact. Uploading to an existing release from a runner is proven; creating one is not.</li>
 </ul>
 </main>
 <footer class="wrap">

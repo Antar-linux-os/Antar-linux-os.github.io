@@ -76,21 +76,40 @@ def md_to_html(text):
             lvl = len(m.group(1))
             out.append('<h%d>%s</h%d>' % (lvl, inline(m.group(2)), lvl))
             i += 1; continue
-        m = re.match(r'^\s*[-*]\s+(\[[ xX]\]\s*)?(.*)$', ln)
+        m = re.match(r'^\s*(?:[-*]|\d+\.)\s+(\[[ xX]\]\s*)?(.*)$', ln)
         if m:
             if not in_ul: out.append('<ul>'); in_ul = True
             box = ''
             if m.group(1):
                 done = 'x' in m.group(1).lower()
                 box = '<span class="chk%s">%s</span> ' % (' on' if done else '', '✓' if done else '')
-            out.append('<li>%s%s</li>' % (box, inline(m.group(2)))); i += 1; continue
+            item = m.group(2).strip()
+            i += 1
+            while i < len(lines):
+                s = lines[i].strip()
+                if (not s or s.startswith('#') or s.startswith('|') or s.startswith('```')
+                        or s.startswith('<') or re.match(r'^\s*(?:[-*]|\d+\.)\s', lines[i])):
+                    break
+                item += ' ' + s; i += 1
+            out.append('<li>%s%s</li>' % (box, inline(item)))
+            continue
         if in_ul and not ln.strip():
             out.append('</ul>'); in_ul = False; i += 1; continue
         if not ln.strip():
             i += 1; continue
         if ln.lstrip().startswith('<'):
             out.append(ln); i += 1; continue
-        out.append('<p>%s</p>' % inline(ln.strip())); i += 1
+        buf = [ln.strip()]
+        i += 1
+        while i < len(lines):
+            nxt = lines[i]
+            s = nxt.strip()
+            if (not s or s.startswith('#') or s.startswith('|') or s.startswith('```')
+                    or s.startswith('- ') or s.startswith('* ') or s.startswith('<')
+                    or re.match(r'^\s*[-*]\s', nxt) or re.match(r'^\s*\d+\.\s', nxt)):
+                break
+            buf.append(s); i += 1
+        out.append('<p>%s</p>' % inline(' '.join(buf)))
     if in_ul: out.append('</ul>')
     if in_code: out.append('</pre>')
     return '\n'.join(out)

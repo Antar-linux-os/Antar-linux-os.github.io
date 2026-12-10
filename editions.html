@@ -73,32 +73,15 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 <tr><td><b>armv7</b></td><td>LXQt</td><td>As the light edition</td><td>32-bit ARM boards</td><td>Planned after home, described as verified under emulation only until it has run on real ARM hardware</td></tr>
 </table>
 <h2>Which desktop home runs</h2>
-<p><b>KDE Plasma 6 with a Windows 11-style layout.</b> That is his decision of 2026-12-10</p>
-<p>afternoon, and it replaces the earlier XFCE choice recorded below. The reason for</p>
-<p>Plasma is the Windows-shaped defaults it ships with; the cost is that Alpine's Plasma</p>
-<p>has no X11 session at all, so the home edition runs a Wayland session and needs a</p>
-<p>machine with a working KMS graphics driver. The home build proves its own session, its</p>
-<p>own frame and its own idle memory before anything is claimed for it, and until that</p>
-<p>build produces those frames the home edition is not downloadable.</p>
-<p>The earlier record, kept because the reasoning behind it is still worth reading: XFCE</p>
-<p>4.20 modified until it looked like Windows 11 was chosen on 2026-12-10 morning, with</p>
-<p>Plasma recorded as the alternative recommended for its Windows-shaped defaults and the</p>
-<p>two open SDDM defects behind it. <code>docs/HOME-DESKTOP.md</code> in the repository holds that</p>
-<p>record; the decision above supersedes it.</p>
+<p><b>KDE Plasma 6 with a Windows 11-style layout.</b> That is his decision of 2026-12-10 afternoon, and it replaces the earlier XFCE choice recorded below. The reason for Plasma is the Windows-shaped defaults it ships with; the cost is that Alpine's Plasma has no X11 session at all, so the home edition runs a Wayland session and needs a machine with a working KMS graphics driver. The home build proves its own session, its own frame and its own idle memory before anything is claimed for it, and until that build produces those frames the home edition is not downloadable.</p>
+<p>The earlier record, kept because the reasoning behind it is still worth reading: XFCE 4.20 modified until it looked like Windows 11 was chosen on 2026-12-10 morning, with Plasma recorded as the alternative recommended for its Windows-shaped defaults and the two open SDDM defects behind it. <code>docs/HOME-DESKTOP.md</code> in the repository holds that record; the decision above supersedes it.</p>
 <h2>The machine each edition is built for</h2>
-<p>Two numbers, kept apart on purpose, because mixing them is how an edition stops being</p>
-<p>honest about what it will run on:</p>
+<p>Two numbers, kept apart on purpose, because mixing them is how an edition stops being honest about what it will run on:</p>
 <ul>
-<li>**Light: Pentium 4-class, about 768 MB of RAM, SiS 330 or similar, no usable GPU</li>
-<p>compositing.** That is the machine the light edition exists for, and it is the machine</p>
-<p>every light decision is measured against.</p>
-<li><b>Home: 4 GB of RAM or more, with GPU compositing.</b> Home is for the ordinary user who</li>
-<p>knows nothing, on a modern machine. 4 GB is the number it is built to, and a decision</p>
-<p>that would cost more than that class of machine affords is not a home decision.</p>
+<li><b>Light: Pentium 4-class, about 768 MB of RAM, SiS 330 or similar, no usable GPU compositing.</b> That is the machine the light edition exists for, and it is the machine every light decision is measured against.</li>
+<li><b>Home: 4 GB of RAM or more, with GPU compositing.</b> Home is for the ordinary user who knows nothing, on a modern machine. 4 GB is the number it is built to, and a decision that would cost more than that class of machine affords is not a home decision.</li>
 </ul>
-<p>A refusal recorded in <code>docs/DESKTOP-LOOK.md</code> that rested only on the light edition's</p>
-<p>processor does not carry over to home. Those were revisited when home's number was set,</p>
-<p>and each one now says what it costs on a 4 GB machine.</p>
+<p>A refusal recorded in <code>docs/DESKTOP-LOOK.md</code> that rested only on the light edition's processor does not carry over to home. Those were revisited when home's number was set, and each one now says what it costs on a 4 GB machine.</p>
 <h2>What the home edition is for</h2>
 <p>Not a showpiece: the edition for a person who has just come from Windows and wants the everyday things to be where they expect them. That is a requirement on the design, not a slogan, and it is what the edition is judged on:</p>
 <ul>
@@ -128,31 +111,12 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 <p>The one third-party project whose ideas we follow is <code>netrunner01/alpine-desktop-setup</code> (MIT, Copyright (c) 2026 Arthur Clark). No file from it is copied into this repository; the commit that implements anything taken from it says which idea and where it came from.</p>
 <h2>Windows and Debian programs in home</h2>
 <p>Verified against Alpine 3.25 (<code>pkgs.alpinelinux.org</code>, v3.25, x86_64) on 2026-12-10.</p>
-<p><b>Wine: a store entry, not preinstalled.</b> <code>wine</code> 11.21-r0 is in <code>community</code> for</p>
-<p>x86_64, 151.2 MiB to download and 478.5 MiB installed. The 3.25 APKBUILD builds it</p>
-<p>with <code>--enable-win64 --enable-archs=x86_64,i386</code> and i686-w64-mingw32 cross</p>
-<p>compilers, so 32-bit Windows programs run inside the 64-bit Wine through Wine's own</p>
-<p>WoW64, with no 32-bit host libraries and no multilib. It is a store entry because</p>
-<p>478.5 MiB would break the one-ISO-under-2-GiB rule on its own, and because a</p>
-<p>beginner gets a first-run wait they did not ask for from a preinstalled Wine.</p>
-<p>A right-click "Open with Wine" association ships in the image so a double-clicked</p>
-<p><code>.exe</code> opens once Wine is installed. Not yet tested in a guest; the association is</p>
-<p>tested before it is described as working.</p>
-<p>What 3.25 does not package: <code>winetricks</code> and <code>wine-mono</code>. Programs that need .NET</p>
-<p>Framework will fail, and with no network in home there is no in-OS way to fix that.</p>
-<p><code>wine_gecko</code> 2.47.4 is packaged, so embedded HTML works once it is installed.</p>
-<p><b>A <code>.deb</code> cannot be installed by double-click. Dropped, not planned.</b> Debian</p>
-<p>programs are built against glibc and this system is musl, so their installers and</p>
-<p>their binaries fail here; <code>dpkg</code> unpacks the files and the program still does not</p>
-<p>start. No Debian compatibility layer is planned for home.</p>
+<p><b>Wine: a store entry, not preinstalled.</b> <code>wine</code> 11.21-r0 is in <code>community</code> for x86_64, 151.2 MiB to download and 478.5 MiB installed. The 3.25 APKBUILD builds it with <code>--enable-win64 --enable-archs=x86_64,i386</code> and i686-w64-mingw32 cross compilers, so 32-bit Windows programs run inside the 64-bit Wine through Wine's own WoW64, with no 32-bit host libraries and no multilib. It is a store entry because 478.5 MiB would break the one-ISO-under-2-GiB rule on its own, and because a beginner gets a first-run wait they did not ask for from a preinstalled Wine. A right-click "Open with Wine" association ships in the image so a double-clicked <code>.exe</code> opens once Wine is installed. Not yet tested in a guest; the association is tested before it is described as working.</p>
+<p>What 3.25 does not package: <code>winetricks</code> and <code>wine-mono</code>. Programs that need .NET Framework will fail, and with no network in home there is no in-OS way to fix that. <code>wine_gecko</code> 2.47.4 is packaged, so embedded HTML works once it is installed.</p>
+<p><b>A <code>.deb</code> cannot be installed by double-click. Dropped, not planned.</b> Debian programs are built against glibc and this system is musl, so their installers and their binaries fail here; <code>dpkg</code> unpacks the files and the program still does not start. No Debian compatibility layer is planned for home.</p>
 <h1>Which programs home carries, and which wait in the store</h1>
-<p>His list, pruned by his own rule: add only the important ones, one browser rather</p>
-<p>than two, and where two programs do the same job keep the single most reliable one.</p>
-<p>Everything is checked against Alpine 3.25 (<code>pkgs.alpinelinux.org</code>, v3.25, x86_64).</p>
-<p>Three places a program can be: <b>in the image</b> (works with no network, costs ISO</p>
-<p>space), <b>in the store</b> (one click, needs network, costs nothing in the image),</p>
-<p><b>not offered</b> (either it does not exist for this system, or it duplicates</p>
-<p>something already there).</p>
+<p>His list, pruned by his own rule: add only the important ones, one browser rather than two, and where two programs do the same job keep the single most reliable one. Everything is checked against Alpine 3.25 (<code>pkgs.alpinelinux.org</code>, v3.25, x86_64).</p>
+<p>Three places a program can be: <b>in the image</b> (works with no network, costs ISO space), <b>in the store</b> (one click, needs network, costs nothing in the image), <b>not offered</b> (either it does not exist for this system, or it duplicates something already there).</p>
 <h2>In the image</h2>
 <table><tr><th>Job</th><th>Program</th><th>Why this one</th></tr>
 <tr><td>Browser</td><td><code>firefox</code></td><td>The one browser. Chromium is the same job; one is enough.</td></tr>
@@ -168,13 +132,8 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 <tr><td>Printing</td><td><code>cups</code> with <code>system-config-printer</code></td><td>Add a printer from a window. <code>hplip</code> is HP-only and large; it belongs in the store for people who own one.</td></tr>
 </table>
 <h2>In the store, one click, with a sentence each</h2>
-<p><code>libreoffice-writer</code>, <code>libreoffice-calc</code>, <code>libreoffice-impress</code> (office documents),</p>
-<p><code>thunderbird</code> (mail), <code>telegram-desktop</code> (messaging), <code>qbittorrent</code> (torrents),</p>
-<p><code>gimp</code> (photo editing), <code>inkscape</code> (drawings), <code>audacity</code> (audio editing),</p>
-<p><code>obs-studio</code> (recording and streaming), <code>kdenlive</code> (video editing),</p>
-<p><code>simple-scan</code> (scanners), <code>hplip</code> (HP printers), <code>wine</code> (Windows programs).</p>
-<p>They are here rather than in the image because each one is either large or needed</p>
-<p>by a minority, and the image is already at its size ceiling.</p>
+<p><code>libreoffice-writer</code>, <code>libreoffice-calc</code>, <code>libreoffice-impress</code> (office documents), <code>thunderbird</code> (mail), <code>telegram-desktop</code> (messaging), <code>qbittorrent</code> (torrents), <code>gimp</code> (photo editing), <code>inkscape</code> (drawings), <code>audacity</code> (audio editing), <code>obs-studio</code> (recording and streaming), <code>kdenlive</code> (video editing), <code>simple-scan</code> (scanners), <code>hplip</code> (HP printers), <code>wine</code> (Windows programs).</p>
+<p>They are here rather than in the image because each one is either large or needed by a minority, and the image is already at its size ceiling.</p>
 <h2>Not offered</h2>
 <table><tr><th>Item</th><th>Why</th></tr>
 <tr><td><code>chromium</code></td><td>Second browser; Firefox is the one.</td></tr>
