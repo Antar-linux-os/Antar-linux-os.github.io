@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AntarLinuxOS — توزيعة عربية خفيفة</title>
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="description" content="AntarLinuxOS: توزيعة عربية خفيفة مبنية على Alpine Linux، تعمل على الأجهزة القديمة، بواجهة عربية من اليمين إلى اليسار.">
+<style>
+  :root{
+    --bg:#0a0f0d; --panel:#111a16; --panel2:#0e1512;
+    --line:rgba(255,255,255,.08);
+    --ink:#eaf3ee; --dim:#9db3a8;
+    --green:#3fbf7f; --green-d:#2f9e63; --teal:#1f7f6f;
+    --gold:#e0b13c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(63,191,127,.16), transparent 60%),
+      radial-gradient(900px 600px at 10% 110%, rgba(31,127,111,.14), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans Arabic","Noto Naskh Arabic","Segoe UI","Inter",system-ui,sans-serif;
+    line-height:1.8}
+  a{color:var(--green)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{display:flex;align-items:center;gap:14px;padding:26px 0}
+  header img.mark{width:48px;height:48px;border-radius:50%;background:#0c1310;padding:2px}
+  header .name{font-weight:700;font-size:20px}
+  header nav{margin-inline-start:auto;display:flex;gap:18px;font-size:15px}
+  header nav a{color:var(--dim);text-decoration:none}
+  header nav a:hover{color:var(--green)}
+
+  .hero{padding:44px 0 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .hero h1{font-size:44px;line-height:1.3;margin:0 0 14px;font-weight:800}
+  .hero p.lead{font-size:19px;color:#cfe0d6;margin:0 0 22px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+  .badge{font-size:14px;color:#d8e8de;background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+  .btn.primary{background:linear-gradient(180deg,var(--green),var(--green-d));color:#05130c}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+  .hero .art{display:flex;justify-content:center}
+  .hero .art img{width:100%;max-width:380px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
+
+  section{padding:54px 0}
+  section h2{font-size:30px;margin:0 0 8px;font-weight:800}
+  section p.sub{color:var(--dim);margin:0 0 28px;font-size:16px}
+
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:12px 16px 14px;font-size:14px;color:var(--dim)}
+  figcaption b{color:var(--ink);font-weight:700;display:block;font-size:15px;margin-bottom:2px}
+
+  .rel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:18px}
+  .rel h3{margin:0 0 4px;font-size:22px}
+  .rel .meta{color:var(--dim);font-size:14px;margin-bottom:16px}
+  .rel .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .rel code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#bfe6d2;background:#0b120f;border:1px solid var(--line);padding:8px 10px;border-radius:8px;display:inline-block;word-break:break-all;direction:ltr}
+  .hash{margin-top:12px}
+  .hash span{display:block;color:var(--dim);font-size:13px;margin-bottom:6px}
+
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h4{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:var(--dim);font-size:14.5px}
+
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 44px;color:var(--dim);font-size:14px}
+  footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;gap:24px}
+    .shots{grid-template-columns:1fr}
+    .why{grid-template-columns:1fr}
+    .hero h1{font-size:34px}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <img class="mark" src="img/mascot.png" alt="شعار AntarLinuxOS">
+  <div class="name">AntarLinuxOS</div>
+  <nav>
+    <a href="#shots">لقطات</a>
+    <a href="#download">التحميل</a>
+    <a href="#why">لماذا</a>
+  </nav>
+</header>
+
+<div class="wrap hero">
+  <div>
+    <h1>توزيعة عربية خفيفة،<br>تعمل على الأجهزة القديمة</h1>
+    <p class="lead">مبنية على Alpine Linux، بحجم صغير وذاكرة قليلة، وواجهة عربية من اليمين إلى اليسار من أول شاشة الدخول.</p>
+    <div class="badges">
+      <span class="badge">Alpine Linux 3.25</span>
+      <span class="badge">LXQt خفيفة</span>
+      <span class="badge">عربية أولاً</span>
+      <span class="badge">تعمل حيّة من الفلاشة</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#download">حمّل الإصدار 1.0.0</a>
+      <a class="btn ghost" href="https://archive.org/details/antarlinuxos-1.0.0">صفحة الأرشيف</a>
+    </div>
+  </div>
+  <div class="art">
+    <img src="img/mascot.png" alt="البطريق أنتار بالكوفية الحمراء">
+  </div>
+</div>
+
+<section id="shots" class="wrap">
+  <h2>لقطات من النظام</h2>
+  <p class="sub">كل اللقطات من إصدار 1.0.0 نفسه، من الجلسة الحيّة ومن النظام بعد التثبيت.</p>
+  <div class="shots">
+    <figure>
+      <img src="img/greeter.jpg" alt="شاشة الدخول العربية">
+      <figcaption><b>شاشة الدخول</b>خلفية الخط العربي الافتراضية، واسم المستخدم بالعربية، ومفاتيح اللغة في الأسفل.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/desktop.jpg" alt="سطح المكتب مع fastfetch">
+      <figcaption><b>سطح المكتب</b>الجلسة الحيّة مع fastfetch: 235 م.ب من 739 م.ب من الذاكرة، والأيقونات بأسماء عربية.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/store.jpg" alt="متجر البرامج">
+      <figcaption><b>متجر البرامج</b>قائمة البرامج كاملة من اليمين إلى اليسار، بحالة كل برنامج وزرّي تأكيد وإلغاء بالعربية.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/installed.jpg" alt="بعد التثبيت مع فايرفوكس">
+      <figcaption><b>بعد التثبيت</b>رسالة التثبيت بالعربية، وفايرفوكس يعمل على الشبكة، والطرفية تعرض بيانات النظام.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="download" class="wrap">
+  <h2>التحميل</h2>
+  <p class="sub">الإصدار 1.0.0، ملف ISO واحد لكل معمارية. اختر معمارية جهازك إن كنت تعرفها، وإلا ابدأ بالـ 64 بت.</p>
+
+  <div class="rel">
+    <h3>الإصدار 1.0.0 — 64 بت</h3>
+    <div class="meta">antarlinuxos-3.25-x86_64.iso &nbsp;·&nbsp; 2.13 غيغابايت (1,982 م.ب) &nbsp;·&nbsp; x86_64</div>
+    <div class="row">
+      <a class="btn primary" href="https://archive.org/download/antarlinuxos-1.0.0/antarlinuxos-3.25-x86_64.iso">تحميل مباشر</a>
+      <a class="btn ghost" href="https://archive.org/download/antarlinuxos-1.0.0/SHA256SUMS">ملف البصمات</a>
+    </div>
+    <div class="hash">
+      <span>SHA-256</span>
+      <code>badd98394a48ed533746cc63dfcfb8ceb4d65c988d8b8a9d8c28c39b5c55ae10</code>
+    </div>
+  </div>
+
+  <div class="rel">
+    <h3>الإصدار 1.0.0 — 32 بت</h3>
+    <div class="meta">antarlinuxos-3.25-x86.iso &nbsp;·&nbsp; 1.94 غيغابايت (1,851 م.ب) &nbsp;·&nbsp; x86</div>
+    <div class="row">
+      <a class="btn primary" href="https://archive.org/download/antarlinuxos-1.0.0/antarlinuxos-3.25-x86.iso">تحميل مباشر</a>
+      <a class="btn ghost" href="https://archive.org/download/antarlinuxos-1.0.0/SHA256SUMS">ملف البصمات</a>
+    </div>
+    <div class="hash">
+      <span>SHA-256</span>
+      <code>14b1a8f9b411cd4605124af914e9e799972a83530eb1e82d7f6004b4279672ac</code>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="wrap">
+  <h2>لماذا هذه التوزيعة</h2>
+  <div class="why">
+    <div class="card">
+      <h4>خفيفة بجد</h4>
+      <p>الجلسة الحيّة تستهلك أقل من ربع غيغابايت من الذاكرة، فتعمل على أجهزة قديمة بذاكرة صغيرة.</p>
+    </div>
+    <div class="card">
+      <h4>عربية من البداية</h4>
+      <p>شاشة الدخول والمتجر والأيقونات والاتجاه كلها عربية، لا تحتاج إلى ضبط بعد التثبيت.</p>
+    </div>
+    <div class="card">
+      <h4>Alpine في الأساس</h4>
+      <p>حِزم Alpine ومديرها apk، فالتحديثات صغيرة وسريعة، والنظام يفهمه من يعرف لينكس.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="links">
+    <a href="https://archive.org/details/antarlinuxos-1.0.0">صفحة الإصدار على archive.org</a>
+    <a href="https://github.com/Antar-linux-os/AntarOS-">المستودع على GitHub</a>
+  </div>
+  <div>AntarLinuxOS — ملفات الإصدار وبصماتها على archive.org. تحقّق من البصمة بعد التحميل قبل أن تكتب الفلاشة.</div>
+</footer>
+
+</body>
+</html>
