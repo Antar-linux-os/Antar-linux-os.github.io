@@ -75,6 +75,23 @@
     .why{grid-template-columns:1fr}
     .hero h1{font-size:34px}
   }
+
+  .steps{counter-reset:s;display:grid;gap:16px}
+  .step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px 18px 64px}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:16px;top:16px;width:32px;height:32px;border-radius:50%;background:linear-gradient(180deg,var(--green),var(--green-d));color:#05130c;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .step h4{margin:0 0 6px;font-size:17px}
+  .step p{margin:0;color:var(--dim);font-size:15px}
+  .step code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#0b120f;border:1px solid var(--line);padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block}
+  .note{border-inline-start:3px solid var(--gold);background:rgba(224,177,60,.08);padding:14px 16px;border-radius:10px;margin:18px 0;font-size:15px;color:#f0e3c2}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+  th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:start}
+  th{color:var(--dim);font-weight:600;font-size:14px}
+  td b{font-weight:700}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;font-size:16px}
+  details p{margin:10px 0 0;color:var(--dim);font-size:15px}
+  @media (max-width:820px){.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -85,7 +102,9 @@
   <nav>
     <a href="#shots">لقطات</a>
     <a href="#download">التحميل</a>
-    <a href="#why">لماذا</a>
+    <a href="#install">التثبيت</a>
+    <a href="#contents">المحتويات</a>
+    <a href="#faq">أسئلة</a>
   </nav>
 </header>
 
@@ -161,6 +180,117 @@
       <code>14b1a8f9b411cd4605124af914e9e799972a83530eb1e82d7f6004b4279672ac</code>
     </div>
   </div>
+</section>
+
+
+<section id="install" class="wrap">
+  <h2>كيف تثبت</h2>
+  <p class="sub">الطريقة كاملة من ملف ISO إلى نظام على القرص، كما تعمل في الإصدار 1.0.0.</p>
+  <div class="steps">
+    <div class="step">
+      <h4>اكتب الصورة على فلاشة</h4>
+      <p>الملف صورة هجينة تكتب كما هي. على ويندوز استخدم Rufus أو balenaEtcher واختر ملف ISO ثم الفلاشة. على لينكس استخدم <code>dd if=antarlinuxos-3.25-x86_64.iso of=/dev/sdX bs=4M status=progress</code> مع كتابة اسم الفلاشة مكان <code>sdX</code> بعد التأكد منه، أو استخدم Ventoy بنسخ الملف إلى الفلاشة. الفلاشة تُمسح بالكامل.</p>
+    </div>
+    <div class="step">
+      <h4>أقلع من الفلاشة</h4>
+      <p>أعد تشغيل الجهاز وافتح قائمة الإقلاع (غالباً F12 أو F9 أو Esc عند الإقلاع) واختر الفلاشة. إن أقلع النظام القديم مباشرة، فادخل إلى إعدادات البيوس واجعل الإقلاع من USB أولاً.</p>
+    </div>
+    <div class="step">
+      <h4>الجلسة الحية</h4>
+      <p>تقلع التوزيعة إلى سطح مكتب كامل من الفلاشة دون أن تلمس القرص، والحساب فيها <b>antar</b> معدّ للدخول التلقائي. جرّب كل شيء هنا: الشبكة والمتصفح والملفات. لا شيء يُحفظ بعد إعادة التشغيل.</p>
+    </div>
+    <div class="step">
+      <h4>ثبّت على القرص</h4>
+      <p>على سطح المكتب أيقونة <b>تثبيت النظام</b>، تطلب صلاحية الجذر ثم تنسخ النظام إلى القرص عبر أداة Alpine القياسية <code>setup-disk</code>. تختار القرص فيسألك عن كلمة سر المدير، ويُمسح القرص الذي تختاره.</p>
+    </div>
+    <div class="step">
+      <h4>أول إقلاع من القرص</h4>
+      <p>انزع الفلاشة وأعد التشغيل. يقلع النظام من القرص بنفس سطح المكتب والحساب، والحزم التي تحتاجها موجودة على القرص نفسه، فلا حاجة إلى إنترنت لإتمام التثبيت.</p>
+    </div>
+  </div>
+  <div class="note">مهم: صور 1.0.0 فيها مثبّت فعلي على سطح المكتب، وليست حيّة فقط. لكن المثبّت يمسح القرص الذي تختاره بالكامل، فتأكد من اختيار القرص الصحيح قبل المتابعة.</div>
+</section>
+
+<section id="contents" class="wrap">
+  <h2>محتويات النسخة</h2>
+  <p class="sub">ما داخل الصورة فعلاً في 1.0.0، بالأرقام المقروءة من الصور المنشورة نفسها.</p>
+  <div class="two">
+    <div class="card">
+      <h4>سطح المكتب</h4>
+      <p>LXQt مع مدير النوافذ Openbox: شريط مهام وقائمة تطبيقات، مدير ملفات PCManFM-Qt، طرفية QTerminal، عارض صور Lximage-qt، وأرشيف LXQt. خفيف ومصمم للأجهزة القديمة.</p>
+    </div>
+    <div class="card">
+      <h4>البرامج الأساسية</h4>
+      <p>فايرفوكس للتصفح، ومتجر برامج عربي يعرض وصف كل برنامج قبل تثبيته، ومثبّت النظام، وأدوات الشبكة والصوت والشاشة. قائمة البرامج في الصورة 685 حزمة في نسخة 32 بت و687 في نسخة 64 بت.</p>
+    </div>
+    <div class="card">
+      <h4>العربية</h4>
+      <p>لغة النظام ar_EG.UTF-8، وواجهات عربية من اليمين إلى اليسار، وخطوط Noto Arabic وKufi وNaskh مع DejaVu وLiberation، ولوحة مفاتيح عربية وإنجليزية قابلة للتبديل.</p>
+    </div>
+    <div class="card">
+      <h4>الحجم</h4>
+      <p>صورة 64 بت: 1.98 غيغابايت (2,128,625,664 بايت). صورة 32 بت: 1.81 غيغابايت (1,940,455,424 بايت). النظام نفسه غير مضغوط 1.73 غيغابايت في 64 بت و1.67 غيغابايت في 32 بت.</p>
+    </div>
+  </div>
+</section>
+
+<section id="req" class="wrap">
+  <h2>متطلبات التشغيل</h2>
+  <p class="sub">أرقام مقيسة من تشغيل حقيقي، لا تقديرات.</p>
+  <table>
+    <tr><th>البند</th><th>ما قِسناه</th><th>ما ننصح به</th></tr>
+    <tr><td><b>الذاكرة، الجلسة الحية</b></td><td>268 إلى 279 م.ب مستخدمة في جهاز بذاكرة 714 م.ب</td><td>512 م.ب تعمل، وغيغابايت واحد مريح</td></tr>
+    <tr><td><b>الذاكرة، بعد التثبيت</b></td><td>235.77 م.ب مستخدمة في جهاز بذاكرة 739 م.ب</td><td>غيغابايت واحد</td></tr>
+    <tr><td><b>مساحة القرص</b></td><td>النظام غير مضغوط 1.73 غيغابايت (64 بت) و1.67 غيغابايت (32 بت)</td><td>قرص 4 غيغابايت أو أكثر</td></tr>
+    <tr><td><b>المعالج</b></td><td>i686 أو أحدث لنسخة 32 بت، وx86_64 لنسخة 64 بت</td><td>أي معالج من العقد الأخير</td></tr>
+  </table>
+  <div class="note">الذاكرة المذكورة هي ما استهلكه النظام فعلاً كما ظهر في fastfetch داخل الجلسة، لا حجم الجهاز المخصص له. ونحن نقيس على أجهزة افتراضية، فلا يوجد قياس منشور بعد على لابتوب حقيقي بذاكرة 512 م.ب.</div>
+</section>
+
+<section id="which" class="wrap">
+  <h2>الفرق بين 32 و64</h2>
+  <p class="sub">النسختان نفس سطح المكتب ونفس البرامج، والفرق في المعالج والحجم.</p>
+  <table>
+    <tr><th></th><th>32 بت</th><th>64 بت</th></tr>
+    <tr><td><b>الملف</b></td><td>antarlinuxos-3.25-x86.iso</td><td>antarlinuxos-3.25-x86_64.iso</td></tr>
+    <tr><td><b>الحجم</b></td><td>1.81 غيغابايت</td><td>1.98 غيغابايت</td></tr>
+    <tr><td><b>تعمل على</b></td><td>أي معالج إنتل أو AMD 32 بت، ومنها الأجهزة القديمة جداً</td><td>معالجات 64 بت فقط</td></tr>
+    <tr><td><b>متى تختارها</b></td><td>جهاز قديم لا يقبل 64 بت، أو ذاكرة أقل من غيغابايت</td><td>كل حالة أخرى</td></tr>
+  </table>
+  <div class="note">إن لم تكن تعرف معمارية جهازك فابدأ بنسخة 64 بت: إن كان الجهاز 32 بت فقط فلن تقلع، وحينها جرّب نسخة 32 بت.</div>
+</section>
+
+<section id="how" class="wrap">
+  <h2>كيف يعمل النظام</h2>
+  <p class="sub">الأساس الذي بُنيت عليه التوزيعة، ولماذا حجمها صغير.</p>
+  <div class="two">
+    <div class="card">
+      <h4>Alpine Linux 3.25</h4>
+      <p>توزيعة كاملة مبنية على مكتبة <b>musl</b> بدل glibc، وأدوات <b>BusyBox</b> بدل أدوات GNU الكاملة. أخف وأصغر، وهي أساس كثير من الحاويات والسيرفرات.</p>
+    </div>
+    <div class="card">
+      <h4>apk مدير الحزم</h4>
+      <p>كل برنامج حزمة واحدة تُثبّت بالأمر <code>apk add اسم_البرنامج</code> أو من المتجر بواجهة عربية. قوائم الحزم في الصورة نفسها، فيعمل التثبيت دون إنترنت.</p>
+    </div>
+    <div class="card">
+      <h4>الجلسة الحية</h4>
+      <p>النظام الحيّ يعمل من صورة SquashFS للقراءة فقط مع ذاكرة مؤقتة، فالتعديلات تضيع عند إعادة التشغيل، وهذا سبب سرعة الإقلاع من الفلاشة.</p>
+    </div>
+    <div class="card">
+      <h4>لماذا الحجم صغير</h4>
+      <p>لا systemd ولا حزم زائدة: LXQt وOpenbox أخف من بيئات سطح المكتب الكبيرة، والحزم تُنتقى واحدة واحدة. النظام كله 43 ألف ملف.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="wrap">
+  <h2>أسئلة شائعة</h2>
+  <details><summary>هل تعمل على لابتوب قديم؟</summary><p>هذه هي الحالة التي بُنيت لها: 32 بت، LXQt خفيف، واستهلاك ذاكرة مقيس أقل من 280 م.ب في الجلسة الحية. لكن قياساتنا من أجهزة افتراضية، فإن كان جهازك بذاكرة 512 م.ب فقط فجرّب الجلسة الحية من الفلاشة قبل التثبيت.</p></details>
+  <details><summary>هل أحتاج إنترنت؟</summary><p>لا، لا للتشغيل ولا للتثبيت: الحزم التي تحتاجها موجودة على القرص. تحتاج إنترنت للتصفح، ولتثبيت برامج ليست في الصورة.</p></details>
+  <details><summary>هل أستطيع تثبيت برامج أخرى؟</summary><p>نعم. من المتجر بواجهة عربية، أو بالأمر <code>apk add</code>. البرامج الموجودة على القرص تُثبّت دون إنترنت، وغيرها يُنزّل من مستودعات Alpine.</p></details>
+  <details><summary>هل يمكنني تجربتها دون تثبيت؟</summary><p>نعم. أقلع من الفلاشة واستخدم النظام كاملاً؛ لا يُكتب شيء على القرص، وكل تغيير يضيع عند إعادة التشغيل.</p></details>
+  <details><summary>هل النظام عربي بالكامل؟</summary><p>لغة النظام عربية، والواجهات والاتجاه من اليمين إلى اليسار، والخطوط العربية مثبّتة. بعض البرامج المثبّتة لاحقاً قد لا تأتي بترجمة عربية كاملة، وحينها تظهر بالإنجليزية.</p></details>
+  <details><summary>ما كلمة سر الحساب في الجلسة الحية؟</summary><p>الجلسة الحية معدّة للدخول التلقائي بحساب <b>antar</b> دون كلمة سر. عمليات الإدارة مثل التثبيت تطلب كلمة سر منك أنت، وتُضبط أثناء التثبيت على القرص.</p></details>
 </section>
 
 <section id="why" class="wrap">
