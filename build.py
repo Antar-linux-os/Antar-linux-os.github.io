@@ -197,7 +197,7 @@ def chrome(lang, slug, body, title):
 <footer class="wrap">
   <div class="links">
     <a href="https://archive.org/details/antarlinuxos-1.0.0">{ia}</a>
-    <a href="https://github.com/Antar-linux-os/AntarOS-">GitHub</a>
+    <a href="https://github.com/Antar-linux-os/SakhrOS">GitHub</a>
     <a href="changelog.html">{cl}</a>
   </div>
   <div>{foot}</div>
@@ -226,12 +226,12 @@ def chrome(lang, slug, body, title):
 """.format(lang=lang, dir='rtl' if lang == 'ar' else 'ltr', title=title, css=CSS,
            root='' if lang == 'en' else '../', home=home, nav=nav, slug=slug, body=body,
            other=other_href, btn='العربية' if lang == 'en' else 'English',
-           tagline='توزيعة عربية خفيفة على Alpine Linux' if lang == 'ar' else 'A light Arabic desktop on Alpine Linux',
-           ia='صفحة الإصدار على archive.org' if lang == 'ar' else 'The release on archive.org',
+           tagline='سطح مكتب عربي على ديبيان' if lang == 'ar' else 'An Arabic desktop on Debian',
+           ia='صفحة إصدار صخر' if lang == 'ar' else 'The SakhrOS release',
            cl='سجل التغييرات' if lang == 'ar' else 'Changelog',
-           foot=('AntarLinuxOS — ملفات الإصدار وبصماتها على archive.org. تحقّق من البصمة بعد التحميل.'
+           foot=('صخر — النسخة الحالية v0.1.0-pre على ديبيان 13. تحقّق من البصمة بعد التحميل.'
                  if lang == 'ar' else
-                 'AntarLinuxOS — release files and checksums on archive.org. Verify the checksum after downloading.'))
+                 'SakhrOS — current release v0.1.0-pre on Debian 13. Verify the checksum after downloading.'))
 
 def build():
     titles = dict((s, (en, ar)) for s, en, ar in PAGES)
@@ -247,6 +247,15 @@ def build():
                 if os.path.exists(extra):
                     text += '\n\n' + open(extra, encoding='utf-8').read()
             body = md_to_html(text)
+            if slug != 'index':
+                if lang == 'ar':
+                    body = ('<div class="note" style="margin:0 0 18px">الصفحة دي بتوصف المنتج الأقدم، '
+                            'AntarLinuxOS 1.0.0 على Alpine. النسخة الحالية هي صخر v0.1.0-pre على ديبيان 13، '
+                            'وتفاصيلها في <a href="../index.html">الصفحة الرئيسية</a>.</div>') + body
+                else:
+                    body = ('<div class="note" style="margin:0 0 18px">This page describes the earlier product, '
+                            'AntarLinuxOS 1.0.0 on Alpine. The current release is SakhrOS v0.1.0-pre on Debian 13; '
+                            'see <a href="../index.html">the home page</a>.</div>') + body
             out_dir = ROOT if lang == 'en' else os.path.join(ROOT, 'ar')
             os.makedirs(out_dir, exist_ok=True)
             with open(os.path.join(out_dir, slug + '.html'), 'w', encoding='utf-8') as f:

@@ -58,13 +58,13 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 <body>
 <header class="wrap">
   <a href="ar/index.html"><img class="mark" src="../img/mascot-256.png" alt="AntarLinuxOS"></a>
-  <div class="name">AntarLinuxOS<small>توزيعة عربية خفيفة على Alpine Linux</small></div>
+  <div class="name">AntarLinuxOS<small>سطح مكتب عربي على ديبيان</small></div>
   <nav><a href="index.html">الرئيسية</a><a href="install.html">التثبيت</a><a href="editions.html">الإصدارات</a><a href="guide.html">الدليل</a><a href="changelog.html">سجل التغييرات</a><a href="qa.html">ضمان الجودة</a><a href="versioning.html">الإصدارات والوسوم</a><a href="roadmap.html">الخطة</a><a href="boot.html" class="on">نصائح الإقلاع</a>
     <button class="langbtn" id="langbtn" data-slug="boot" data-lang="ar" data-other="../boot.html">English</button>
   </nav>
 </header>
 <main class="wrap">
-<h1>نصائح الإقلاع من الخارج، مفحوصة</h1>
+<div class="note" style="margin:0 0 18px">الصفحة دي بتوصف المنتج الأقدم، AntarLinuxOS 1.0.0 على Alpine. النسخة الحالية هي صخر v0.1.0-pre على ديبيان 13، وتفاصيلها في <a href="../index.html">الصفحة الرئيسية</a>.</div><h1>نصائح الإقلاع من الخارج، مفحوصة</h1>
 <p>في 2026-12-10 وصلت قائمة اقتراحات كتبها روبوت محادثة آخر: استبدل سكربتات الإقلاع بـmkimage الرسمي من ألباين، وانتقل إلى Limine، وأضف وحدات initramfs، وأضف <code>nomodeset</code>، وأضف mesa ودرايفرات عرض أكثر، وثبّت Calamares، وغيّر طريقة طلب المتجر لصلاحية الجذر. هذا الملف هو الجواب، بنداً بنداً، مفحوصاً على العدة نفسها لا على الذاكرة، مع الملف الذي يأتي منه كل جواب.</p>
 <p>الخلاصة القصيرة: معظمه نفعله أصلاً، وبندان خطأ لهذا المشروع، و<b>لا شيء منه كان سبب أعطال الإقلاع التي واجهناها</b>.</p>
 <h2>ما كسر الإقلاع فعلاً</h2>
@@ -94,11 +94,11 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 </main>
 <footer class="wrap">
   <div class="links">
-    <a href="https://archive.org/details/antarlinuxos-1.0.0">صفحة الإصدار على archive.org</a>
-    <a href="https://github.com/Antar-linux-os/AntarOS-">GitHub</a>
+    <a href="https://archive.org/details/antarlinuxos-1.0.0">صفحة إصدار صخر</a>
+    <a href="https://github.com/Antar-linux-os/SakhrOS">GitHub</a>
     <a href="changelog.html">سجل التغييرات</a>
   </div>
-  <div>AntarLinuxOS — ملفات الإصدار وبصماتها على archive.org. تحقّق من البصمة بعد التحميل.</div>
+  <div>صخر — النسخة الحالية v0.1.0-pre على ديبيان 13. تحقّق من البصمة بعد التحميل.</div>
 </footer>
 <script>
 (function(){

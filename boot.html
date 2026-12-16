@@ -58,13 +58,13 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 <body>
 <header class="wrap">
   <a href="index.html"><img class="mark" src="img/mascot-256.png" alt="AntarLinuxOS"></a>
-  <div class="name">AntarLinuxOS<small>A light Arabic desktop on Alpine Linux</small></div>
+  <div class="name">AntarLinuxOS<small>An Arabic desktop on Debian</small></div>
   <nav><a href="index.html">Home</a><a href="install.html">Install</a><a href="editions.html">Editions</a><a href="guide.html">Guide</a><a href="changelog.html">Changelog</a><a href="qa.html">QA</a><a href="versioning.html">Versioning</a><a href="roadmap.html">Roadmap</a><a href="boot.html" class="on">Boot advice</a>
     <button class="langbtn" id="langbtn" data-slug="boot" data-lang="en" data-other="ar/boot.html">العربية</button>
   </nav>
 </header>
 <main class="wrap">
-<h1>Boot advice from outside, checked</h1>
+<div class="note" style="margin:0 0 18px">This page describes the earlier product, AntarLinuxOS 1.0.0 on Alpine. The current release is SakhrOS v0.1.0-pre on Debian 13; see <a href="../index.html">the home page</a>.</div><h1>Boot advice from outside, checked</h1>
 <p>On 2026-12-10 a list of suggestions written by another chatbot was passed on: replace our boot scripts with Alpine's mkimage, switch to Limine, add initramfs modules, add <code>nomodeset</code>, add mesa and more display drivers, install Calamares, and change how the store asks for root. This file is the answer, item by item, checked against the kit itself rather than against memory, with the file each answer comes from.</p>
 <p>The short version: most of it we already do, two items are wrong for this project, and <b>none of it was the cause of the boot faults we had.</b></p>
 <h2>What actually broke booting</h2>
@@ -101,11 +101,11 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 </main>
 <footer class="wrap">
   <div class="links">
-    <a href="https://archive.org/details/antarlinuxos-1.0.0">The release on archive.org</a>
-    <a href="https://github.com/Antar-linux-os/AntarOS-">GitHub</a>
+    <a href="https://archive.org/details/antarlinuxos-1.0.0">The SakhrOS release</a>
+    <a href="https://github.com/Antar-linux-os/SakhrOS">GitHub</a>
     <a href="changelog.html">Changelog</a>
   </div>
-  <div>AntarLinuxOS — release files and checksums on archive.org. Verify the checksum after downloading.</div>
+  <div>SakhrOS — current release v0.1.0-pre on Debian 13. Verify the checksum after downloading.</div>
 </footer>
 <script>
 (function(){

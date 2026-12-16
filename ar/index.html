@@ -58,59 +58,52 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 <body>
 <header class="wrap">
   <a href="ar/index.html"><img class="mark" src="../img/mascot-256.png" alt="AntarLinuxOS"></a>
-  <div class="name">AntarLinuxOS<small>توزيعة عربية خفيفة على Alpine Linux</small></div>
+  <div class="name">AntarLinuxOS<small>سطح مكتب عربي على ديبيان</small></div>
   <nav><a href="index.html" class="on">الرئيسية</a><a href="install.html">التثبيت</a><a href="editions.html">الإصدارات</a><a href="guide.html">الدليل</a><a href="changelog.html">سجل التغييرات</a><a href="qa.html">ضمان الجودة</a><a href="versioning.html">الإصدارات والوسوم</a><a href="roadmap.html">الخطة</a><a href="boot.html">نصائح الإقلاع</a>
     <button class="langbtn" id="langbtn" data-slug="index" data-lang="ar" data-other="../index.html">English</button>
   </nav>
 </header>
 <main class="wrap">
-<h1>سطح مكتب عربي خفيف يعمل على الأجهزة القديمة</h1>
-<p style="font-size:19px;color:#cfe0d6">مبني على Alpine Linux 3.25 بسطح مكتب LXQt. يقلع من فلاشة إلى سطح مكتب عربي كامل، ويحتاج أقل من 300 ميجابايت من الذاكرة، ويثبّت نفسه على القرص من القرص نفسه دون إنترنت.</p>
-<p><a class="btn primary" href="#download">حمّل الإصدار 1.0.0</a> &nbsp; <a class="btn ghost" href="install.html">كيف تثبّت</a></p>
+<h1>صخر — سطح مكتب عربي تقدر تثبّته</h1>
+<p style="font-size:19px;color:#cfe0d6">ديبيان 13 مع كيدي بلازما 6 وسطح مكتبنا العربي: شاشة الإقلاع، شاشة الدخول، اللوحة، ساعة واحدة بالأرقام العربية على توقيت القاهرة، ومُثبِّت رسومي بالعربية مشيناه من أوله إلى آخره قبل ما ننشر النسخة دي.</p>
+<p><a class="btn primary" href="#download">نزّل v0.1.0-pre</a> &nbsp; <a class="btn ghost" href="install.html">طريقة التثبيت</a></p>
 <div class="two">
-  <div class="card"><h3>خفيف، بالقياس</h3><p>الجلسة الحية استهلكت 268 إلى 279 م.ب في جهاز بذاكرة 714 م.ب. والنظام المثبَّت استهلك 235.77 م.ب في جهاز بذاكرة 739 م.ب. الرقمان طبعهما fastfetch داخل النظام نفسه، وليسا تقديراً.</p></div>
-  <div class="card"><h3>عربي من أول شاشة</h3><p>الجلسة وشاشة الدخول والمتجر والخلفية بالعربية ومن اليمين إلى اليسار، مع خطوط Noto Arabic وKufi وNaskh.</p></div>
+  <div class="card"><h3>اللي اتأكدنا منه بالصور</h3><p>الجلسة الحية بتقلع لسطح المكتب عند 1280x800 تحت المحاكاة. شاشة الدخول واللوحة والساعة بالعربي. المُثبِّت مشيناه على قرص فارغ من صفحة الموقع لآخر صفحة. والنظام المثبَّت رجع بـ<code>ar_EG.UTF-8</code> لكل فئة لغة، بما فيها <code>LC_NUMERIC</code> و<code>LC_TIME</code>، وبـ<code>Africa/Cairo</code> كتوقيت. الحجم المثبَّت ٣٫٥ جيجا على قسم جذر ١٨ جيجا.</p></div>
+  <div class="card"><h3>اللي لسه ما اتأكدش</h3><p>العتاد الحقيقي: كل اللي فوق كان تحت محاكاة QEMU بعرض برمجي. مفيش طبقة أندرويد في النسخة دي. وزر "Toggle log" في صفحة التثبيت لسه إنجليزي، وده القيد رقم 16 في <code>docs/limitations.md</code> في المستودع.</p></div>
 </div>
-<h2>لقطات</h2>
-<p>كل صورة من صورة 1.0.0 نفسها، من الجلسة الحية ومن النظام بعد التثبيت.</p>
+<h2>صور</h2>
+<p>الاتنين من نسخة v0.1.0-pre نفسها.</p>
 <div class="shots">
-<figure><img src="../img/greeter.jpg" alt="شاشة الدخول العربية"><figcaption><b>شاشة الدخول</b>خلفية الخط العربي الخضراء، والعنوان بالعربية، ومفاتيح اللغة في الأسفل.</figcaption></figure>
-<figure><img src="../img/desktop.jpg" alt="سطح المكتب مع fastfetch"><figcaption><b>سطح المكتب الحي</b>fastfetch يقرأ 235 م.ب من 739 م.ب، وأسماء الأيقونات بالعربية.</figcaption></figure>
-<figure><img src="../img/store.jpg" alt="متجر البرامج"><figcaption><b>المتجر</b>قائمة البرامج كاملة من اليمين إلى اليسار، بحالة كل برنامج وأزرار تأكيد عربية.</figcaption></figure>
-<figure><img src="../img/installed.jpg" alt="النظام بعد التثبيت مع فايرفوكس"><figcaption><b>بعد التثبيت</b>رسالة التثبيت بالعربية، وفايرفوكس على الشبكة، وطرفية تعرض بيانات النظام.</figcaption></figure>
+<figure><img src="img/sakhr-desktop.png" alt="سطح مكتب صخر الحي"><figcaption><b>سطح المكتب الحي</b>خلفيتنا، لوحتنا، وساعة واحدة بالأرقام العربية على توقيت القاهرة.</figcaption></figure>
+<figure><img src="img/sakhr-install.png" alt="آخر صفحة في المثبت"><figcaption><b>نهاية التثبيت</b>آخر صفحة في المُثبِّت بعد مشوار كامل على قرص فارغ عند 1280x800.</figcaption></figure>
 </div>
-<h2 id="download">تحميل الإصدار 1.0.0</h2>
-<p>ملف ISO واحد لكل معمارية. إن لم تعرف معمارية جهازك فابدأ بنسخة 64 بت، وإن لم تقلع فجرّب نسخة 32 بت. <a href="guide.html">أي نسخة أحتاج؟</a></p>
+<h2 id="download">نزّل v0.1.0-pre</h2>
 <div class="rel">
-<h3>الإصدار 1.0.0 — 64 بت</h3>
-<p style="color:#9db3a8;font-size:14px;margin:0 0 12px">antarlinuxos-3.25-x86_64.iso · 2.13 غيغابايت (2,128,625,664 بايت) · x86_64</p>
-<p><a class="btn primary" href="https://archive.org/download/antarlinuxos-1.0.0/antarlinuxos-3.25-x86_64.iso">تحميل مباشر</a> &nbsp; <a class="btn ghost" href="https://archive.org/download/antarlinuxos-1.0.0/SHA256SUMS">ملف البصمات</a></p>
+<h3>نسخة المنزل — ٦٤ بت</h3>
+<p style="color:#9db3a8;font-size:14px;margin:0 0 12px">SakhrOS-v0.1.0-pre-amd64.iso · ١٫٢١ جيجا (1,295,843,328 بايت) · ديبيان 13، بلازما 6</p>
+<p><a class="btn primary" href="https://github.com/Antar-linux-os/SakhrOS/releases/tag/v0.1.0-pre">التحميل وملاحظات الإصدار</a></p>
 <p style="font-size:13px;color:#9db3a8;margin:12px 0 4px">SHA-256</p>
-<code>badd98394a48ed533746cc63dfcfb8ceb4d65c988d8b8a9d8c28c39b5c55ae10</code>
+<code>14c1520dbb86a875385548f9e11e44ea373e66a86f4d442e981b08f8ec90e8c2</code>
 </div>
-<div class="rel">
-<h3>الإصدار 1.0.0 — 32 بت</h3>
-<p style="color:#9db3a8;font-size:14px;margin:0 0 12px">antarlinuxos-3.25-x86.iso · 1.94 غيغابايت (1,940,455,424 بايت) · x86</p>
-<p><a class="btn primary" href="https://archive.org/download/antarlinuxos-1.0.0/antarlinuxos-3.25-x86.iso">تحميل مباشر</a> &nbsp; <a class="btn ghost" href="https://archive.org/download/antarlinuxos-1.0.0/SHA256SUMS">ملف البصمات</a></p>
-<p style="font-size:13px;color:#9db3a8;margin:12px 0 4px">SHA-256</p>
-<code>14b1a8f9b411cd4605124af914e9e799972a83530eb1e82d7f6004b4279672ac</code>
-</div>
-<div class="note">تحقّق من البصمة قبل كتابة الصورة: <code>sha256sum -c SHA256SUMS</code> على لينكس، و<code>certutil -hashfile &lt;file&gt; SHA256</code> على ويندوز، وقارن الناتج بالسطر أعلاه.</div>
-<h2>اقرأ أيضاً</h2>
+<div class="note">اتأكد من البصمة قبل ما تكتب الصورة: <code>sha256sum SakhrOS-v0.1.0-pre-amd64.iso</code> على لينكس، و<code>certutil -hashfile &lt;file&gt; SHA256</code> على ويندوز. قارنها بالسطر اللي فوق.</div>
+<h2>النسخة الخفيفة</h2>
+<p>بنبني نسخة تانية للأجهزة القديمة: ديبيان 12 ٣٢ بت بواجهة XFCE بنفس الهوية، ومعاها تعريف SiS 330 عشان شاشة اللابتوب القديم تشتغل من غير أي تركيب، وتطبيقات أقل (متصفح، مشغل فيديو، والأساسيات). لسه ما اتنشرتش، وهتنشر بس بعد ما مشوار التثبيت بتاعها ينجح على جهاز بشكل الجهاز اللي اتعملت عشانه.</p>
+<h2>قبل كده: AntarLinuxOS 1.0.0</h2>
+<p>المنتج الأقدم، AntarLinuxOS 1.0.0 على Alpine Linux بواجهة LXQt، لسه متاح ببصماته: <a href="https://archive.org/details/antarlinuxos-1.0.0">الإصدار على archive.org</a>. الصفحات اللي تحت بتوصف المنتج ده إلا لو مكتوب غير كده.</p>
+<h2>اقرأ أكتر</h2>
 <ul>
-<li><a href="install.html">كيف تثبت</a>: كتابة الفلاشة، والإقلاع، والجلسة الحية، والمثبّت، وأول إقلاع.</li>
-<li><a href="editions.html">الإصدارات</a>: لكل إصدار غرضه، وما ستكون عليه نسخة home.</li>
-<li><a href="guide.html">الدليل</a>: المتطلبات، والفرق بين 32 و64، وكيف يعمل النظام، وأسئلة المبتدئ.</li>
-<li><a href="changelog.html">سجل التغييرات</a>، و<a href="qa.html">قائمة ضمان الجودة</a>، و<a href="versioning.html">الإصدارات والوسوم</a>، و<a href="roadmap.html">الخطة</a>.</li>
+<li><a href="install.html">طريقة التثبيت</a>: كتابة الذاكرة، الإقلاع، الجلسة الحية، المُثبِّت، أول تشغيل.</li>
+<li><a href="https://github.com/Antar-linux-os/SakhrOS">الكود والمشاكل وملاحظات الإصدار</a>.</li>
+<li><a href="changelog.html">سجل التغييرات</a>، <a href="qa.html">ضمان الجودة</a>، <a href="versioning.html">الإصدارات والوسوم</a>، <a href="roadmap.html">الخطة</a>.</li>
 </ul>
 </main>
 <footer class="wrap">
   <div class="links">
-    <a href="https://archive.org/details/antarlinuxos-1.0.0">صفحة الإصدار على archive.org</a>
-    <a href="https://github.com/Antar-linux-os/AntarOS-">GitHub</a>
+    <a href="https://archive.org/details/antarlinuxos-1.0.0">صفحة إصدار صخر</a>
+    <a href="https://github.com/Antar-linux-os/SakhrOS">GitHub</a>
     <a href="changelog.html">سجل التغييرات</a>
   </div>
-  <div>AntarLinuxOS — ملفات الإصدار وبصماتها على archive.org. تحقّق من البصمة بعد التحميل.</div>
+  <div>صخر — النسخة الحالية v0.1.0-pre على ديبيان 13. تحقّق من البصمة بعد التحميل.</div>
 </footer>
 <script>
 (function(){
