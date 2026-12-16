@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Builds the AntarLinuxOS site: every page in English and Arabic, static HTML."""
+"""Builds the SakhrOS site (formerly the AntarLinuxOS site): every page in English and Arabic, static HTML."""
 import os, re, html as H
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -178,15 +178,15 @@ def chrome(lang, slug, body, title):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — AntarLinuxOS</title>
+<title>{title} — صخر SakhrOS</title>
 <link rel="icon" href="{root}img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
 <style>{css}</style>
 </head>
 <body>
 <header class="wrap">
-  <a href="{home}"><img class="mark" src="{root}img/mascot-256.png" alt="AntarLinuxOS"></a>
-  <div class="name">AntarLinuxOS<small>{tagline}</small></div>
+  <a href="{home}"><img class="mark" src="{root}img/sakhr-mark-256.png" alt="SakhrOS"></a>
+  <div class="name">صخر SakhrOS<small>{tagline}</small></div>
   <nav>{nav}
     <button class="langbtn" id="langbtn" data-slug="{slug}" data-lang="{lang}" data-other="{other}">{btn}</button>
   </nav>
