@@ -1,43 +1,24 @@
-<h1>صخر — سطح مكتب عربي تقدر تثبّته</h1>
+<h1>مشروعان، هدف واحد</h1>
 
-<p style="font-size:19px;color:#cfe0d6">ديبيان 13 مع كيدي بلازما 6 وسطح مكتبنا العربي: شاشة الإقلاع، شاشة الدخول، اللوحة، ساعة واحدة بالأرقام العربية على توقيت القاهرة، ومُثبِّت رسومي بالعربية مشيناه من أوله إلى آخره قبل ما ننشر النسخة دي.</p>
-
-<p><a class="btn primary" href="#download">نزّل v0.1.0-pre</a> &nbsp; <a class="btn ghost" href="install.html">طريقة التثبيت</a></p>
+<p style="font-size:19px;color:#cfe0d6">سطح مكتب عربي لمن ليس جهازه جديدًا. فيه نسختان على قاعدتين مختلفتين. اختر اللي يناسب جهازك.</p>
 
 <div class="two">
-  <div class="card"><h3>اللي اتأكدنا منه بالصور</h3><p>الجلسة الحية بتقلع لسطح المكتب عند 1280x800 تحت المحاكاة. شاشة الدخول واللوحة والساعة بالعربي. المُثبِّت مشيناه على قرص فارغ من صفحة الموقع لآخر صفحة. والنظام المثبَّت رجع بـ<code>ar_EG.UTF-8</code> لكل فئة لغة، بما فيها <code>LC_NUMERIC</code> و<code>LC_TIME</code>، وبـ<code>Africa/Cairo</code> كتوقيت. الحجم المثبَّت ٣٫٥ جيجا على قسم جذر ١٨ جيجا.</p></div>
-  <div class="card"><h3>اللي لسه ما اتأكدش</h3><p>العتاد الحقيقي: كل اللي فوق كان تحت محاكاة QEMU بعرض برمجي. مفيش طبقة أندرويد في النسخة دي. وزر "Toggle log" في صفحة التثبيت لسه إنجليزي، وده القيد رقم 16 في <code>docs/limitations.md</code> في المستودع.</p></div>
+  <div class="card">
+    <h3>عنتر — Alpine Linux</h3>
+    <p>الخفيفة: Alpine Linux 3.25 مع LXQt، والعربية من أول إقلاع، و236 ميجابايت ذاكرة مستخدمة في نسخة 32 بت ونافذة مفتوحة، مقيسة. مصنوعة لأقدم الأجهزة.</p>
+    <p><a class="btn primary" href="antar.html">AntarLinuxOS</a></p>
+  </div>
+  <div class="card">
+    <h3>صخر — ديبيان</h3>
+    <p>الكاملة: ديبيان 13 مع Plasma 6، وسطح مكتبنا العربي، ومثبّت رسومي بالعربية مشيناه من أوله لآخره قبل النشر.</p>
+    <p><a class="btn primary" href="sakhr.html">SakhrOS</a></p>
+  </div>
 </div>
 
-<h2>صور</h2>
-<p>الاتنين من نسخة v0.1.0-pre نفسها.</p>
-
-<div class="shots">
-<figure><img src="img/sakhr-desktop.png" alt="سطح مكتب صخر الحي"><figcaption><b>سطح المكتب الحي</b>خلفيتنا، لوحتنا، وساعة واحدة بالأرقام العربية على توقيت القاهرة.</figcaption></figure>
-<figure><img src="img/sakhr-install.png" alt="آخر صفحة في المثبت"><figcaption><b>نهاية التثبيت</b>آخر صفحة في المُثبِّت بعد مشوار كامل على قرص فارغ عند 1280x800.</figcaption></figure>
+<h2>إزاي تختار</h2>
+<div class="steps">
+  <div class="step"><h3>جهاز قديم وذاكرة قليلة</h3><p>32 بت، بنتيوم 4 أو ما شابه، و768 ميجابايت ذاكرة: خُد عنتر. دي النسخة اللي اتبنت للحالة دي بالظبط.</p></div>
+  <div class="step"><h3>جهاز 64 بت</h3><p>لو بيشغّل لينكس 64 بت حالي مرتاح، خُد صخر. فيها سطح المكتب الأكمل والمثبّت اللي وراه مشوار كامل.</p></div>
 </div>
 
-<h2 id="download">نزّل v0.1.0-pre</h2>
-
-<div class="rel">
-<h3>نسخة المنزل — ٦٤ بت</h3>
-<p style="color:#9db3a8;font-size:14px;margin:0 0 12px">SakhrOS-v0.1.0-pre-amd64.iso · ١٫٢١ جيجا (1,295,843,328 بايت) · ديبيان 13، بلازما 6</p>
-<p><a class="btn primary" href="https://github.com/Antar-linux-os/SakhrOS/releases/download/v0.1.0-pre/SakhrOS-v0.1.0-pre-amd64.iso">تحميل مباشر</a> &nbsp; <a class="btn ghost" href="https://github.com/Antar-linux-os/SakhrOS/releases/tag/v0.1.0-pre">ملاحظات الإصدار</a></p>
-<p style="font-size:13px;color:#9db3a8;margin:12px 0 4px">SHA-256</p>
-<code>14c1520dbb86a875385548f9e11e44ea373e66a86f4d442e981b08f8ec90e8c2</code>
-</div>
-
-<div class="note">اتأكد من البصمة قبل ما تكتب الصورة: <code>sha256sum SakhrOS-v0.1.0-pre-amd64.iso</code> على لينكس، و<code>certutil -hashfile &lt;file&gt; SHA256</code> على ويندوز. قارنها بالسطر اللي فوق.</div>
-
-<h2>النسخة الخفيفة</h2>
-<p>بنبني نسخة تانية للأجهزة القديمة: ديبيان 12 ٣٢ بت بواجهة XFCE بنفس الهوية، ومعاها تعريف SiS 330 عشان شاشة اللابتوب القديم تشتغل من غير أي تركيب، وتطبيقات أقل (متصفح، مشغل فيديو، والأساسيات). لسه ما اتنشرتش، وهتنشر بس بعد ما مشوار التثبيت بتاعها ينجح على جهاز بشكل الجهاز اللي اتعملت عشانه.</p>
-
-<h2>قبل كده: AntarLinuxOS 1.0.0</h2>
-<p>المنتج الأقدم، AntarLinuxOS 1.0.0 على Alpine Linux بواجهة LXQt، لسه متاح ببصماته: <a href="https://archive.org/details/antarlinuxos-1.0.0">الإصدار على archive.org</a>. الصفحات اللي تحت بتوصف المنتج ده إلا لو مكتوب غير كده.</p>
-
-<h2>اقرأ أكتر</h2>
-<ul>
-<li><a href="install.html">طريقة التثبيت</a>: كتابة الذاكرة، الإقلاع، الجلسة الحية، المُثبِّت، أول تشغيل.</li>
-<li><a href="https://github.com/Antar-linux-os/SakhrOS">الكود والمشاكل وملاحظات الإصدار</a>.</li>
-<li><a href="changelog.html">سجل التغييرات</a>، <a href="qa.html">ضمان الجودة</a>، <a href="versioning.html">الإصدارات والوسوم</a>، <a href="roadmap.html">الخطة</a>.</li>
-</ul>
+<div class="note">الصفحتين بيقولوا اللي اتأكدنا منه بس، بالأرقام والبصمات. وأي حاجة ما اتجربتش، الصفحة بتقول إنها ما اتجربتش.</div>

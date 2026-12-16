@@ -8,6 +8,8 @@ CONTENT = os.path.join(ROOT, 'content')
 
 PAGES = [
     ('index',     'Home',      'الرئيسية'),
+    ('antar',     'Antar (Alpine)', 'عنتر (Alpine)'),
+    ('sakhr',     'Sakhr (Debian)', 'صخر (Debian)'),
     ('install',   'Install',   'التثبيت'),
     ('editions',  'Editions',  'الإصدارات'),
     ('guide',     'Guide',     'الدليل'),
@@ -19,15 +21,15 @@ PAGES = [
 ]
 
 NAV = {
-    'en': [('index','Home'),('install','Install'),('editions','Editions'),('guide','Guide'),
+    'en': [('index','Home'),('antar','Antar'),('sakhr','Sakhr'),('install','Install'),('editions','Editions'),('guide','Guide'),
            ('changelog','Changelog'),('qa','QA'),('versioning','Versioning'),('roadmap','Roadmap'),('boot','Boot advice')],
-    'ar': [('index','الرئيسية'),('install','التثبيت'),('editions','الإصدارات'),('guide','الدليل'),
+    'ar': [('index','الرئيسية'),('antar','عنتر'),('sakhr','صخر'),('install','التثبيت'),('editions','الإصدارات'),('guide','الدليل'),
            ('changelog','سجل التغييرات'),('qa','ضمان الجودة'),('versioning','الإصدارات والوسوم'),('roadmap','الخطة'),('boot','نصائح الإقلاع')],
 }
 
 DOC_LINKS = {
-    'CHANGELOG.md': 'changelog.html', 'QA-CHECKLIST.md': 'qa.html', 'ROADMAP.md': 'roadmap.html',
-    'VERSIONING.md': 'versioning.html', 'INSTALL.md': 'install.html', 'README.md': 'index.html',
+    'README.md': 'sakhr.html', 'CHANGELOG.md': 'changelog.html', 'QA-CHECKLIST.md': 'qa.html', 'ROADMAP.md': 'roadmap.html',
+    'VERSIONING.md': 'versioning.html', 'INSTALL.md': 'install.html',
     'docs/EDITIONS.md': 'editions.html', 'docs/HOME-APPS.md': 'editions.html',
     'docs/BOOT-ADVICE.md': 'boot.html', 'docs/DESKTOP-LOOK.md': None, 'docs/HOME-DESKTOP.md': None,
     'docs/SOURCEFORGE.md': None, 'RELEASE-NOTES-TEMPLATE.md': None,
@@ -247,7 +249,7 @@ def build():
                 if os.path.exists(extra):
                     text += '\n\n' + open(extra, encoding='utf-8').read()
             body = md_to_html(text)
-            if slug != 'index':
+            if slug not in ('index', 'sakhr', 'antar'):
                 if lang == 'ar':
                     body = ('<div class="note" style="margin:0 0 18px">الصفحة دي بتوصف المنتج الأقدم، '
                             'AntarLinuxOS 1.0.0 على Alpine. النسخة الحالية هي صخر v0.1.0-pre على ديبيان 13، '
