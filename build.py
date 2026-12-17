@@ -173,7 +173,9 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 def chrome(lang, slug, body, title):
     other = 'ar' if lang == 'en' else 'en'
     nav = ''.join('<a href="%s.html"%s>%s</a>' % (s, ' class="on"' if s == slug else '', t) for s, t in NAV[lang])
-    home = 'index.html' if lang == 'en' else 'ar/index.html'
+    # The Arabic pages live in /ar/, so their own home is a sibling: "ar/index.html" written from inside
+    # /ar/ resolves to /ar/ar/index.html, which 404s (main saw it on the language switch).
+    home = 'index.html'
     other_href = ('ar/%s.html' % slug) if lang == 'en' else ('../%s.html' % slug)
     return """<!DOCTYPE html>
 <html lang="{lang}" dir="{dir}">
