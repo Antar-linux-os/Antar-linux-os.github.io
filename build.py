@@ -200,7 +200,7 @@ def chrome(lang, slug, body, title):
 </main>
 <footer class="wrap">
   <div class="links">
-    <a href="https://archive.org/details/antarlinuxos-1.0.0">{ia}</a>
+    <a href="https://github.com/Antar-linux-os/SakhrOS/releases/tag/v0.1.0-pre">{ia}</a>
     <a href="https://github.com/Antar-linux-os/SakhrOS">GitHub</a>
     <a href="changelog.html">{cl}</a>
   </div>
