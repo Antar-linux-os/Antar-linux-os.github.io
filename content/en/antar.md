@@ -4,6 +4,12 @@
 
 <p><a class="btn primary" href="#download">Download AntarLinuxOS 1.0.0</a> &nbsp; <a class="btn ghost" href="https://github.com/Antar-linux-os/AntarOS-">Source</a></p>
 
+<p>From the published 32-bit image itself.</p>
+
+<div class="shots">
+<figure><img src="img/antar-desktop.jpg" width="960" height="540" alt="The Antar desktop: green Arabic calligraphy wallpaper, desktop icons on the right, and a bottom panel whose clock reads in Arabic-Indic digits"><figcaption><b>The desktop, as it boots</b>Captured from the published 32-bit image, running at 768 MB in a virtual machine.</figcaption></figure>
+</div>
+
 <div class="two">
   <div class="card"><h3>Verified on the published build</h3><p>Boots from the image to a full Arabic desktop inside a virtual machine. Memory with the desktop up and a window open: 236 MiB of 739 on the 32-bit build and 279 of 715 on the 64-bit, printed by the terminal inside the image itself. The application store installs from Alpine's official repositories; the store's own window confirmed a package installed and verified.</p></div>
   <div class="card"><h3>Not verified</h3><p>Real hardware. Every run above was inside QEMU. There is no measurement of it on the machine it is meant for.</p></div>
