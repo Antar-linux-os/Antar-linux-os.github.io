@@ -86,8 +86,22 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 <code>14c1520dbb86a875385548f9e11e44ea373e66a86f4d442e981b08f8ec90e8c2</code>
 </div>
 <div class="note">Check the checksum before you write the image: <code>sha256sum SakhrOS-v0.1.0-pre-amd64.iso</code> on Linux, <code>certutil -hashfile &lt;file&gt; SHA256</code> on Windows. Compare it with the line above.</div>
-<h2>The light edition</h2>
-<p>A second edition is being built for old machines: 32-bit Debian 12 with XFCE dressed in the same identity, the SiS 330 2D driver included so an old laptop screen works out of the box, and fewer applications (a browser, a video player, the essentials). It is not published yet; it goes out only after its own install walk passes on a machine shaped like the one it is for.</p>
+<h2 id="light">The light edition — for old machines</h2>
+<p>Debian 12 on 32-bit x86 with XFCE in the same identity: the palm on the Arabic calligraphy, the panel at the bottom edge, one clock in Arabic-Indic digits on Cairo time, and the SiS 330 display driver included so an old laptop screen works from the first boot. The installer is Calamares in Arabic, and the image carries Synaptic as an Arabic package manager.</p>
+<div class="rel">
+<h3>Light edition — 32-bit</h3>
+<p style="color:#9db3a8;font-size:14px;margin:0 0 12px">SakhrOS-light-i386.hybrid.iso · 736 MiB (771,751,936 bytes) · Debian 12, XFCE</p>
+<p><a class="btn primary" href="https://github.com/Antar-linux-os/SakhrOS/releases/download/v0.1.0-pre-light/SakhrOS-light-i386.hybrid.iso">Direct download</a> &nbsp; <a class="btn ghost" href="https://github.com/Antar-linux-os/SakhrOS/releases/tag/v0.1.0-pre-light">Release notes</a></p>
+<p style="font-size:13px;color:#9db3a8;margin:12px 0 4px">SHA-256</p>
+<code>d8e06674acaa7092ab641a8db05124709e59f35dc3e96edbcec4616432bb6315</code>
+</div>
+<div class="two">
+  <div class="card"><h3>Verified, with frames</h3><p>The image boots to the desktop at 1280x800 under emulation and the installer starts by itself. The keyboard page opens on Arabic (QWERTY) rather than the French row, and the summary names the layout once. The screen stays awake with nothing touched for thirteen minutes. The installed system carries <code>us,ara</code> with <code>grp:alt_shift_toggle</code> in <code>/etc/default/keyboard</code> and in <code>00-keyboard.conf</code>, read from the installed disk itself. Installed size 2.53 GiB. On a 768 MiB machine: 486 MiB used at rest, 524 MiB with Synaptic open. Synaptic installed a package through its own window.</p></div>
+  <div class="card"><h3>Not verified</h3><p>Real hardware: everything above ran under QEMU with software rendering. Booting on a machine with less than 768 MB of RAM. The percentage and package count on the install page use Latin digits while the rest of the page is Arabic-Indic; that is limitation 22 in the repository's <code>docs/limitations.md</code>, kept deliberately.</p></div>
+</div>
+<p style="font-size:13px;color:#9db3a8">The machine this edition is for: a Pentium 4-class processor, about 768 MB of RAM, a SiS 330 or similar graphics chip with no usable GPU compositing, and 5 GiB of disk at least. If your machine has more than that, the home edition is the better fit.</p>
+<p style="font-size:13px;color:#9db3a8">Synaptic is a package manager, not a store: it lists every package Debian has, in columns. A store shaped like a store is its own piece of work after this release.</p>
+<p style="font-size:13px;color:#9db3a8"><b>Not yet:</b> the installer is Arabic, but the keyboard page lists layouts and variants by the names XKB gives them (Albanian, Amharic, Arabic (QWERTY) ...), which are English. Those names are not in any translation catalogue; they come from <code>/usr/share/X11/xkb/rules/evdev.xml</code>, which has 984 descriptions and no Arabic. Making them Arabic means generating a full, consistent list with a reviewed glossary of the technical terms, and that is its own piece of work, tracked as <a href="https://github.com/Antar-linux-os/SakhrOS/issues/31">issue 31</a>.</p>
 <h2>Previously: AntarLinuxOS 1.0.0</h2>
 <p>The earlier product, AntarLinuxOS 1.0.0 on Alpine Linux with LXQt, is still available with its own checksums: <a href="https://archive.org/details/antarlinuxos-1.0.0">the release on archive.org</a>. The pages below describe that product unless they say otherwise.</p>
 <h2>Read more</h2>
