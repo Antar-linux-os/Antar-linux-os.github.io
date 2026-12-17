@@ -64,7 +64,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
   </nav>
 </header>
 <main class="wrap">
-<div class="note" style="margin:0 0 18px">This page describes the earlier product, AntarLinuxOS 1.0.0 on Alpine. The current release is SakhrOS v0.1.0-pre on Debian 13; see <a href="../index.html">the home page</a>.</div><h1>Boot advice from outside, checked</h1>
+<div class="note" style="margin:0 0 18px">This page describes the earlier product, AntarLinuxOS 1.0.0 on Alpine. The current release is SakhrOS v0.1.0-pre on Debian 13; see <a href="index.html">the home page</a>.</div><h1>Boot advice from outside, checked</h1>
 <p>On 2026-12-10 a list of suggestions written by another chatbot was passed on: replace our boot scripts with Alpine's mkimage, switch to Limine, add initramfs modules, add <code>nomodeset</code>, add mesa and more display drivers, install Calamares, and change how the store asks for root. This file is the answer, item by item, checked against the kit itself rather than against memory, with the file each answer comes from.</p>
 <p>The short version: most of it we already do, two items are wrong for this project, and <b>none of it was the cause of the boot faults we had.</b></p>
 <h2>What actually broke booting</h2>

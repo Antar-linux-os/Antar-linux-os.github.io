@@ -255,11 +255,11 @@ def build():
                 if lang == 'ar':
                     body = ('<div class="note" style="margin:0 0 18px">الصفحة دي بتوصف المنتج الأقدم، '
                             'AntarLinuxOS 1.0.0 على Alpine. النسخة الحالية هي صخر v0.1.0-pre على ديبيان 13، '
-                            'وتفاصيلها في <a href="../index.html">الصفحة الرئيسية</a>.</div>') + body
+                            'وتفاصيلها في <a href="index.html">الصفحة الرئيسية</a>.</div>') + body
                 else:
                     body = ('<div class="note" style="margin:0 0 18px">This page describes the earlier product, '
                             'AntarLinuxOS 1.0.0 on Alpine. The current release is SakhrOS v0.1.0-pre on Debian 13; '
-                            'see <a href="../index.html">the home page</a>.</div>') + body
+                            'see <a href="index.html">the home page</a>.</div>') + body
             out_dir = ROOT if lang == 'en' else os.path.join(ROOT, 'ar')
             os.makedirs(out_dir, exist_ok=True)
             with open(os.path.join(out_dir, slug + '.html'), 'w', encoding='utf-8') as f:
