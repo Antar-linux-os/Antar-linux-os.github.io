@@ -18,7 +18,7 @@
 <h2>How to choose</h2>
 <div class="steps">
   <div class="step"><h3>Old machine, little memory</h3><p>32-bit, a Pentium 4 or similar, 768 MB of RAM: take Antar. It is the edition built for exactly that.</p></div>
-  <div class="step"><h3>64-bit machine</h3><p>If it runs a current 64-bit Linux comfortably, take Sakhr. It carries the fuller desktop and the installer with a walk behind it.</p></div>
+  <div class="step"><h3>64-bit machine</h3><p>If it runs a current 64-bit Linux comfortably, take Sakhr. It carries the fuller desktop and the installer with a walk behind it.</p><img src="img/sakhr-thumb.jpg" width="320" height="200" style="max-width:100%;height:auto" alt="The SakhrOS desktop: the palm and calligraphy wallpaper, with a bottom panel whose clock reads in Arabic-Indic digits"><p style="font-size:13px;color:#9db3a8;margin:6px 0 0">The v0.1.0-pre desktop, as it boots.</p></div>
 </div>
 
 <div class="note">Both pages say only what has been verified, with the numbers and the checksums. Where something has not been tested, the page says so.</div>
