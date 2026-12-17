@@ -37,6 +37,7 @@
 <p><a class="btn primary" href="https://github.com/Antar-linux-os/SakhrOS/releases/download/v0.1.0-pre-light/SakhrOS-light-i386.hybrid.iso">Direct download</a> &nbsp; <a class="btn ghost" href="https://github.com/Antar-linux-os/SakhrOS/releases/tag/v0.1.0-pre-light">Release notes</a></p>
 <p style="font-size:13px;color:#9db3a8;margin:12px 0 4px">SHA-256</p>
 <code>d8e06674acaa7092ab641a8db05124709e59f35dc3e96edbcec4616432bb6315</code>
+<p style="font-size:13px;color:#9db3a8;margin:10px 0 0">Also on archive.org: <a href="https://archive.org/details/antarlinuxos-light-0-1-0-pre">antarlinuxos-light-0-1-0-pre</a></p>
 </div>
 <div class="two">
   <div class="card"><h3>Verified, with frames</h3><p>The image boots to the desktop at 1280x800 under emulation and the installer starts by itself. The keyboard page opens on Arabic (QWERTY) rather than the French row, and the summary names the layout once. The screen stays awake with nothing touched for thirteen minutes. The installed system carries <code>us,ara</code> with <code>grp:alt_shift_toggle</code> in <code>/etc/default/keyboard</code> and in <code>00-keyboard.conf</code>, read from the installed disk itself. Installed size 2.53 GiB. On a 768 MiB machine: 486 MiB used at rest, 524 MiB with Synaptic open. Synaptic installed a package through its own window.</p></div>
