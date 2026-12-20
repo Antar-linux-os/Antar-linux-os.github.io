@@ -33,10 +33,11 @@
 <p>Debian 12 on 32-bit x86 with XFCE in the same identity: the palm on the Arabic calligraphy, the panel at the bottom edge, one clock in Arabic-Indic digits on Cairo time, and the SiS 330 display driver included so an old laptop screen works from the first boot. The installer is Calamares in Arabic, and the image carries Synaptic as an Arabic package manager.</p>
 <div class="rel">
 <h3>Light edition — 32-bit</h3>
-<p style="color:#9db3a8;font-size:14px;margin:0 0 12px">SakhrOS-light-i386.hybrid.iso · 736 MiB (771,751,936 bytes) · Debian 12, XFCE</p>
-<p><a class="btn primary" href="https://github.com/Antar-linux-os/SakhrOS/releases/download/v0.1.0-pre-light/SakhrOS-light-i386.hybrid.iso">Direct download</a> &nbsp; <a class="btn ghost" href="https://github.com/Antar-linux-os/SakhrOS/releases/tag/v0.1.0-pre-light">Release notes</a></p>
+<p style="color:#9db3a8;font-size:14px;margin:0 0 12px">SakhrOS-light-i386.hybrid.iso · 763 MiB (800,063,488 bytes) · Debian 12, XFCE</p>
+<p><a class="btn primary" href="https://github.com/Antar-linux-os/SakhrOS/releases/download/v0.1.0-pre-light-2/SakhrOS-light-i386.hybrid.iso">Direct download</a> &nbsp; <a class="btn ghost" href="https://github.com/Antar-linux-os/SakhrOS/releases/tag/v0.1.0-pre-light-2">Release notes</a></p>
 <p style="font-size:13px;color:#9db3a8;margin:12px 0 4px">SHA-256</p>
-<code>d8e06674acaa7092ab641a8db05124709e59f35dc3e96edbcec4616432bb6315</code>
+<code>4281d9590f26b8b30abd76324f80a94c870513169501a696ffa755369b58dc20</code>
+<p style="font-size:13px;color:#9db3a8">New in this build: Evince opens a PDF when you double-click it, six menu entries that read English now read Arabic, Synaptic's own "Close" and "Architecture" are Arabic, VLC is set to Xv so video plays on a Pentium 4, and a menu entry called <b>Graphics Report</b> prints three lines about the display for you to photograph.</p>
 <p style="font-size:13px;color:#9db3a8;margin:10px 0 0">Also on archive.org: <a href="https://archive.org/details/antarlinuxos-light-0-1-0-pre">antarlinuxos-light-0-1-0-pre</a></p>
 </div>
 <div class="two">

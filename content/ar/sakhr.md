@@ -33,10 +33,11 @@
 <p>ديبيان 12 على 32 بت بواجهة XFCE بنفس الهوية: الكف على الخط العربي، واللوحة تحت، وساعة واحدة بالأرقام العربية على توقيت القاهرة، ومحرك شاشة SiS 330 جوه عشان شاشة اللابتوب القديم تشتغل من أول إقلاع. المثبّت كلفارس بالعربي، والصورة فيها سنابتك مدير حزم بالعربي.</p>
 <div class="rel">
 <h3>النسخة الخفيفة — 32 بت</h3>
-<p style="color:#9db3a8;font-size:14px;margin:0 0 12px">SakhrOS-light-i386.hybrid.iso · 736 MiB (771,751,936 بايت) · ديبيان 12، XFCE</p>
-<p><a class="btn primary" href="https://github.com/Antar-linux-os/SakhrOS/releases/download/v0.1.0-pre-light/SakhrOS-light-i386.hybrid.iso">تحميل مباشر</a> &nbsp; <a class="btn ghost" href="https://github.com/Antar-linux-os/SakhrOS/releases/tag/v0.1.0-pre-light">ملاحظات الإصدار</a></p>
+<p style="color:#9db3a8;font-size:14px;margin:0 0 12px">SakhrOS-light-i386.hybrid.iso · 763 MiB (800,063,488 بايت) · ديبيان 12، XFCE</p>
+<p><a class="btn primary" href="https://github.com/Antar-linux-os/SakhrOS/releases/download/v0.1.0-pre-light-2/SakhrOS-light-i386.hybrid.iso">تحميل مباشر</a> &nbsp; <a class="btn ghost" href="https://github.com/Antar-linux-os/SakhrOS/releases/tag/v0.1.0-pre-light-2">ملاحظات الإصدار</a></p>
 <p style="font-size:13px;color:#9db3a8;margin:12px 0 4px">SHA-256</p>
-<code>d8e06674acaa7092ab641a8db05124709e59f35dc3e96edbcec4616432bb6315</code>
+<code>4281d9590f26b8b30abd76324f80a94c870513169501a696ffa755369b58dc20</code>
+<p style="font-size:13px;color:#9db3a8">الجديد في النسخة دي: إيفنس بيفتح ملف PDF لما تدوس عليه مرتين، وستة عناصر في القائمة كانت إنجليزي بقت عربي، و«إغلاق» و«المعمارية» في سنابتك بقوا عربي، وVLC متظبّط على Xv عشان الفيديو يشتغل على بنتيوم 4، وفي عنصر في القائمة اسمه <b>تقرير الرسوميات</b> بيطبع تلاتة سطور عن الشاشة تصوّرها وتبعت.</p>
 <p style="font-size:13px;color:#9db3a8;margin:10px 0 0">ومتاحة كمان على archive.org: <a href="https://archive.org/details/antarlinuxos-light-0-1-0-pre">antarlinuxos-light-0-1-0-pre</a></p>
 </div>
 <p style="font-size:13px;color:#9db3a8">الجهاز اللي النسخة دي ليه: معالج من طبقة Pentium 4، حوالي 768 ميجا رام، شريحة عرض زي SiS 330 من غير GPU نافع، و5 جيجا مساحة على الأقل. لو جهازك أقوى، النسخة الأساسية أنسب.</p>
